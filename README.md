@@ -20,6 +20,7 @@
 ├── README.md           # 저장소 운영, GitHub/Netlify 배포, 주의사항 안내
 ├── 사용법.txt           # 초보자용 마크다운 단계별 사용 안내서
 └── media/
+    ├── audio/          # 저작권 무료 오리지널 클래식 배경음악 (calm-classical.wav)
     ├── pdf/            # 공개 게시할 PDF 파일 업로드 폴더
     └── video/          # 공개 게시할 MP4 파일 업로드 폴더
 ```

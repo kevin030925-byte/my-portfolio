@@ -1578,7 +1578,7 @@ a:hover {
 }
 
 .site-footer {
-  padding: 36px 0 48px;
+  padding: 36px 0 88px;
   font-size: 13.5px;
   color: var(--muted);
 }
@@ -1595,11 +1595,70 @@ a:hover {
   margin: 0;
 }
 
+/* BGM Dock */
+.bgm-dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 253, 249, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 14px 6px 8px;
+  box-shadow: var(--shadow-md);
+}
+
+.bgm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: var(--navy);
+  color: var(--on-navy);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.bgm-toggle:hover {
+  background: var(--navy-hover);
+}
+
+.bgm-toggle[aria-pressed="true"] {
+  background: var(--sage-ink);
+}
+
+.bgm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bgm-dock.is-playing .bgm-dot {
+  background: #8CC4AE;
+  transform: scale(1.15);
+}
+
+.bgm-volume {
+  width: 72px;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
 /* Toast */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 28px;
+  bottom: 82px;
   transform: translate(-50%, 16px);
   background: var(--navy);
   color: var(--on-navy);

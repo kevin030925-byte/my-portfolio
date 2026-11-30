@@ -348,6 +348,16 @@
     </div>
   </footer>
 
+  <aside class="bgm-dock" id="bgmDock" aria-label="배경음악 컨트롤">
+    <audio id="bgmAudio" src="./media/audio/calm-classical.wav" loop preload="metadata"></audio>
+    <button type="button" class="bgm-toggle" id="bgmToggle" aria-pressed="false" aria-label="잔잔한 클래식 배경음악 켜기">
+      <span class="bgm-dot" aria-hidden="true"></span>
+      <span class="bgm-label" id="bgmLabel">클래식 BGM 켜기</span>
+    </button>
+    <label class="sr-only" for="bgmVolume">배경음악 음량</label>
+    <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="100" value="35" title="배경음악 음량" aria-label="배경음악 음량" />
+  </aside>
+
   <div class="toast" id="toast" role="status" aria-live="polite">
     <span id="toastMsg"></span>
     <button type="button" id="toastAction" hidden></button>

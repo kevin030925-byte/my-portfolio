@@ -252,6 +252,13 @@ function createVideoBlock(item) {
     errBox.hidden = true;
     errBox.textContent = '동영상을 불러오거나 재생할 수 없습니다. 파일 경로 또는 코덱을 확인해 주세요.';
 
+    video.addEventListener('play', () => {
+      if (bgmAudio && !bgmAudio.paused) {
+        bgmAudio.pause();
+        toast('영상 재생을 위해 배경음악을 잠시 멈췄어요.');
+      }
+    });
+
     video.addEventListener('error', () => {
       stage.hidden = true;
       errBox.hidden = false;
@@ -1469,6 +1476,58 @@ document.addEventListener('keydown', (e) => {
       break;
   }
 });
+
+/* ---------- Background Music (Calm Classical Loop) ---------- */
+const bgmDock = $('bgmDock');
+const bgmAudio = $('bgmAudio');
+const bgmToggle = $('bgmToggle');
+const bgmLabel = $('bgmLabel');
+const bgmVolume = $('bgmVolume');
+
+function applyBgmVolume(pct) {
+  const clamped = clamp(Number(pct) || 0, 0, 100);
+  bgmAudio.volume = clamped / 100;
+  bgmVolume.value = String(clamped);
+  lsSet('portfolio:bgm-volume', String(clamped));
+}
+
+const savedBgmVol = lsGet('portfolio:bgm-volume');
+applyBgmVolume(savedBgmVol !== null ? Number(savedBgmVol) : 35);
+
+function syncBgmUI(playing) {
+  bgmDock.classList.toggle('is-playing', playing);
+  bgmToggle.setAttribute('aria-pressed', String(playing));
+  bgmToggle.setAttribute('aria-label', playing ? '잔잔한 클래식 배경음악 일시정지' : '잔잔한 클래식 배경음악 켜기');
+  bgmLabel.textContent = playing ? '클래식 BGM 재생 중' : '클래식 BGM 켜기';
+}
+
+bgmToggle.addEventListener('click', async () => {
+  if (bgmAudio.paused) {
+    try {
+      await bgmAudio.play();
+      syncBgmUI(true);
+    } catch (err) {
+      console.warn('BGM play failed', err);
+      syncBgmUI(false);
+      toast('배경음악을 재생할 수 없습니다. 파일 경로를 확인해 주세요.');
+    }
+  } else {
+    bgmAudio.pause();
+    syncBgmUI(false);
+  }
+});
+
+bgmVolume.addEventListener('input', (e) => {
+  applyBgmVolume(e.target.value);
+});
+
+bgmAudio.addEventListener('error', () => {
+  syncBgmUI(false);
+  toast('배경음악 파일을 불러오지 못했습니다.');
+});
+
+bgmAudio.addEventListener('pause', () => syncBgmUI(false));
+bgmAudio.addEventListener('play', () => syncBgmUI(true));
 
 /* ---------- Init ---------- */
 loadArchive();
